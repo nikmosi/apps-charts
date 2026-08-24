@@ -88,7 +88,14 @@ forwardAuth:
   authResponseHeaders: []
 
 adguardConfig:
+  schema_version: 29
+  http:
+    address: 0.0.0.0:80
+    session_ttl: 720h
   dns:
+    bind_hosts:
+      - 0.0.0.0
+    port: 53
     upstream_dns:
       - https://dns.cloudflare.com/dns-query
       - https://dns.google/dns-query
@@ -106,11 +113,19 @@ adguardConfig:
     enable_dnssec: true
     refuse_any: true
     serve_plain_dns: true
-    ratelimit: 20 # Corrected from rate_limit
-  filtering:      # Moved out of the dns: block
+    ratelimit: 20
+  filtering:
     filtering_enabled: true
     protection_enabled: true
-    
+  clients:
+    runtime_sources:
+      whois: true
+      dhcp: true
+      hosts: true
+      etc_hosts: true
+      rdns: true
+    persistent: []
+
 auth:
   enabled: false
   existingSecret: ""

@@ -42,7 +42,7 @@ spec:
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}
-      {{- if and .Values.persistence.enabled (or .Values.adguardConfig .Values.auth.enabled) }}
+{{- if and .Values.persistence.enabled (or .Values.adguardConfig .Values.auth.enabled) }}
       initContainers:
         {{- if .Values.adguardConfig }}
         - name: init-config
@@ -83,23 +83,31 @@ spec:
             - |
               USERNAME=$(cat /opt/adguardhome/auth/{{ .Values.auth.usernameKey }})
               PASSWORD=$(cat /opt/adguardhome/auth/{{ .Values.auth.passwordKey }})
-              HASH=$(echo -n "$PASSWORD" | htpasswd -niB "$USERNAME" | cut -d: -f2)
-              if [ ! -f /opt/adguardhome/conf/AdGuardHome.yaml ]; then
-                printf 'auth:\n' > /opt/adguardhome/conf/AdGuardHome.yaml
-                printf '  username: "%s"\n' "$USERNAME" >> /opt/adguardhome/conf/AdGuardHome.yaml
-                printf '  password: "%s"\n' "$HASH" >> /opt/adguardhome/conf/AdGuardHome.yaml
-              else
-                awk '/^auth:/{flag=1;next} /^[^[:space:]]/{if(flag) flag=0} !flag' /opt/adguardhome/conf/AdGuardHome.yaml > /tmp/AdGuardHome.yaml
-                printf 'auth:\n' >> /tmp/AdGuardHome.yaml
-                printf '  username: "%s"\n' "$USERNAME" >> /tmp/AdGuardHome.yaml
-                printf '  password: "%s"\n' "$HASH" >> /tmp/AdGuardHome.yaml
-                mv /tmp/AdGuardHome.yaml /opt/adguardhome/conf/AdGuardHome.yaml
+              HASH=$(htpasswd -nbB "$USERNAME" "$PASSWORD" | cut -d: -f2)
+              CONF="/opt/adguardhome/conf/AdGuardHome.yaml"
+
+              if [ ! -f "$CONF" ]; then
+                {{- if .Values.adguardConfig }}
+                cp /opt/adguardhome/conf.init/AdGuardHome.yaml "$CONF"
+                {{- else }}
+                printf 'schema_version: 29\n' > "$CONF"
+                {{- end }}
               fi
-              echo "Auth configured"
+
+              # Удаляем старый блок users, если он был, и вставляем валидный список
+              awk '/^users:/{flag=1;next} /^[^[:space:]]/{if(flag) flag=0} !flag' "$CONF" > /tmp/AdGuardHome.yaml
+              printf 'users:\n  - name: "%s"\n    password: "%s"\n' "$USERNAME" "$HASH" >> /tmp/AdGuardHome.yaml
+              mv /tmp/AdGuardHome.yaml "$CONF"
+              echo "Auth configured successfully"
           volumeMounts:
             - name: auth
               mountPath: /opt/adguardhome/auth
               readOnly: true
+            {{- if .Values.adguardConfig }}
+            - name: init-config
+              mountPath: /opt/adguardhome/conf.init
+              readOnly: true
+            {{- end }}
             - name: data
               mountPath: /opt/adguardhome/conf
               subPath: conf

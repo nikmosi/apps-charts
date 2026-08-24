@@ -3,7 +3,7 @@ apiVersion: v2
 name: adguard
 description: A Helm chart for AdGuard Home DNS server
 type: application
-version: 0.1.5
+version: 0.1.6
 appVersion: "v0.107.76"
 keywords:
   - dns
