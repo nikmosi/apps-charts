@@ -61,9 +61,7 @@ jobs:
       - name: Validate Helm charts
         run: |
           set -euo pipefail
-          mapfile -t charts < <(
-            find k8s -name Chart.yaml ! -path 'k8s/charts/authelia/*' -print | sort
-          )
+          mapfile -t charts < <(find k8s/apps -name Chart.yaml -print | sort)
 
           for chart in "${charts[@]}"; do
             directory="${chart%/Chart.yaml}"
