@@ -1,7 +1,7 @@
 # -- Container image configuration
 image:
   # -- Container image repository
-  repository: "zot.xinfra.ru/forgesync"
+  repository: "registry.example.com/forgesync"
   # -- Container image pull policy
   pullPolicy: "IfNotPresent"
   # -- Container image tag (defaults to chart appVersion)

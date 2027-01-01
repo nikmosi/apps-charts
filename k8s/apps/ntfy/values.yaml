@@ -53,14 +53,14 @@ ingress:
   className: ""
   annotations: {}
   hosts:
-    - host: ntfy.xinfra.ru
+    - host: ntfy.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: wildcard-xinfra-ru-tls
+    - secretName: wildcard-example-com-tls
       hosts:
-        - ntfy.xinfra.ru
+        - ntfy.example.com
   authentik:
     enabled: false
     middlewareName: ""
@@ -74,7 +74,7 @@ ingress:
     outpost:
       enabled: true
       routeNamespace: apps-authentik
-      host: ntfy.xinfra.ru
+      host: ntfy.example.com
       pathPrefix: /outpost.goauthentik.io
       serviceName: authentik-server
       serviceNamespace: apps-authentik
@@ -82,7 +82,7 @@ ingress:
       entryPoints:
         - websecure
       tls:
-        secretName: wildcard-xinfra-ru-tls
+        secretName: wildcard-example-com-tls
       priority: 2000
 
 topicBypass:
@@ -91,7 +91,7 @@ topicBypass:
   entryPoints:
     - websecure
   tls:
-    secretName: wildcard-xinfra-ru-tls
+    secretName: wildcard-example-com-tls
   prefixes:
     - alerts-
   priority: 1000
@@ -99,7 +99,7 @@ topicBypass:
 ntfy:
   # ntfy.config is rendered as /etc/ntfy/server.yml.
   config:
-    base-url: https://ntfy.xinfra.ru
+    base-url: https://ntfy.example.com
     listen-http: ":8080"
     enable-metrics: true
     cache-file: /var/cache/ntfy/cache.db

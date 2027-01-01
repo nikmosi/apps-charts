@@ -94,14 +94,14 @@ ingress:
   ingressClassName: traefik
   annotations: {}
   hosts:
-    - host: lldap.xinfra.ru
+    - host: lldap.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: wildcard-xinfra-ru-tls
+    - secretName: wildcard-example-com-tls
       hosts:
-        - lldap.xinfra.ru
+        - lldap.example.com
 
 bootstrap:
   enabled: true
@@ -139,21 +139,21 @@ bootstrap:
   users:
     authelia:
       id: authelia
-      email: authelia@xinfra.ru
+      email: authelia@example.com
       displayName: Authelia LDAP Bind
       groups:
         - lldap_strict_readonly
       password_file: /bootstrap/secrets/authelia-bind-password
     forgejo:
       id: forgejo
-      email: forgejo@xinfra.ru
+      email: forgejo@example.com
       displayName: Forgejo
       groups:
         - zot-users
       password_file: /bootstrap/secrets/forgejo-password
     nikmosi:
       id: nikmosi
-      email: nikmosi@xinfra.ru
+      email: nikmosi@example.com
       displayName: nikmosi
       groups:
         - admins
@@ -164,7 +164,7 @@ bootstrap:
       password_file: /bootstrap/secrets/nikmosi-password
     zot-reader:
       id: zot-reader
-      email: zot-reader@xinfra.ru
+      email: zot-reader@example.com
       displayName: Zot Readonly
       groups:
         - zot-readonly

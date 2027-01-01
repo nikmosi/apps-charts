@@ -80,14 +80,14 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: dozzle.xinfra.ru
+    - host: dozzle.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
     - hosts:
-        - dozzle.xinfra.ru
-      secretName: wildcard-xinfra-ru-tls
+        - dozzle.example.com
+      secretName: wildcard-example-com-tls
 
 forwardAuth:
   enabled: true

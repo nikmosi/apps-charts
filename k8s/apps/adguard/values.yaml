@@ -51,29 +51,29 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: adguard.xinfra.ru
+    - host: adguard.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
     - hosts:
-        - adguard.xinfra.ru
-      secretName: wildcard-xinfra-ru-tls
+        - adguard.example.com
+      secretName: wildcard-example-com-tls
 
 dohIngress:
   enabled: true
   name: adguard-doh-ingress
   className: traefik
   annotations: {}
-  host: adguard.xinfra.ru
+  host: adguard.example.com
   path: /dns-query
   tls:
-    secretName: wildcard-xinfra-ru-tls
+    secretName: wildcard-example-com-tls
 
 encryption:
   enabled: true
-  serverName: adguard.xinfra.ru
-  secretName: wildcard-xinfra-ru-tls
+  serverName: adguard.example.com
+  secretName: wildcard-example-com-tls
   mountPath: /etc/adguardhome/tls
   certificateFile: tls.crt
   privateKeyFile: tls.key

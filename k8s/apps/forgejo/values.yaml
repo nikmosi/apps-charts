@@ -143,15 +143,15 @@ forgejo:
     enabled: true
     className: traefik
     hosts:
-      - host: git.xinfra.ru
+      - host: git.example.com
         paths:
           - path: /
             pathType: Prefix
             port: http
     tls:
       - hosts:
-          - git.xinfra.ru
-        secretName: wildcard-xinfra-ru-tls
+          - git.example.com
+        secretName: wildcard-example-com-tls
 
   # Enables Gateway API HTTPRoute as a replacement for traditional Ingress resources
   ## @section Gateway-API HTTPRoute
@@ -391,7 +391,7 @@ forgejo:
       - name: "authelia"
         provider: openidConnect
         existingSecret: forgejo-authelia-oauth
-        autoDiscoverUrl: "https://auth.xinfra.ru/.well-known/openid-configuration"
+        autoDiscoverUrl: "https://auth.example.com/.well-known/openid-configuration"
 
     ## @param gitea.ssh.logLevel Configure OpenSSH's log level. Only available for root-based Forgejo image.
     ssh:
@@ -431,9 +431,9 @@ forgejo:
 
       ## @param gitea.config.server [object] General server settings
       server:
-        DOMAIN: git.xinfra.ru
-        ROOT_URL: https://git.xinfra.ru/
-        SSH_DOMAIN: git.xinfra.ru
+        DOMAIN: git.example.com
+        ROOT_URL: https://git.example.com/
+        SSH_DOMAIN: git.example.com
         SSH_PORT: 22
         SSH_LISTEN_PORT: 2222
         START_SSH_SERVER: true

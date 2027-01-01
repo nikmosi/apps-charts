@@ -10,8 +10,8 @@ keywords:
   - sync
   - mirror
   - cronjob
-home: https://zot.xinfra.ru
+home: https://registry.example.com
 sources:
-  - https://zot.xinfra.ru/forgesync
+  - https://registry.example.com/forgesync
 maintainers:
-  - name: xinfra
+  - name: nikmosi

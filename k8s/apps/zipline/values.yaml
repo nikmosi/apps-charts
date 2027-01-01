@@ -44,14 +44,14 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: zipline.xinfra.ru
+    - host: zipline.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: wildcard-xinfra-ru-tls
+    - secretName: wildcard-example-com-tls
       hosts:
-        - zipline.xinfra.ru
+        - zipline.example.com
 
 zipline:
   env:

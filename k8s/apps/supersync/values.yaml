@@ -53,14 +53,14 @@ ingress:
   className: ""
   annotations: {}
   hosts:
-    - host: supersync.xinfra.ru
+    - host: supersync.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
-    - secretName: wildcard-xinfra-ru-tls
+    - secretName: wildcard-example-com-tls
       hosts:
-        - supersync.xinfra.ru
+        - supersync.example.com
 
 config:
   host: "0.0.0.0"

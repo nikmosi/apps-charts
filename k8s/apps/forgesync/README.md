@@ -1,6 +1,6 @@
 # forgesync Helm Chart
 
-Helm chart for deploying [forgesync](https://zot.xinfra.ru/forgesync) - an automated tool to mirror all your Forgejo repositories to GitHub or other Forgejo / Codeberg instances.
+Helm chart for deploying [forgesync](https://registry.example.com/forgesync) - an automated tool to mirror all your Forgejo repositories to GitHub or other Forgejo / Codeberg instances.
 
 ## Features
 
@@ -28,7 +28,7 @@ The following table lists the configurable parameters of the `forgesync` chart a
 
 | Parameter | Description | Default |
 | --- | --- | --- |
-| `image.repository` | Container image repository | `zot.xinfra.ru/forgesync` |
+| `image.repository` | Container image repository | `registry.example.com/forgesync` |
 | `image.pullPolicy` | Image pull policy | `IfNotPresent` |
 | `image.tag` | Container image tag | `v1.2.0` |
 | `schedule` | Default cron schedule for all targets | `0 */4 * * *` |

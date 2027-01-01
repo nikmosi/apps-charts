@@ -39,14 +39,14 @@ ingress:
   className: traefik
   annotations: {}
   hosts:
-    - host: mealie.xinfra.ru
+    - host: mealie.example.com
       paths:
         - path: /
           pathType: Prefix
   tls:
     - hosts:
-        - mealie.xinfra.ru
-      secretName: wildcard-xinfra-ru-tls
+        - mealie.example.com
+      secretName: wildcard-example-com-tls
 
 mealie:
   env:
@@ -54,7 +54,7 @@ mealie:
     PUID: "1000"
     PGID: "1000"
     TZ: "Asia/Novosibirsk"
-    BASE_URL: "https://mealie.xinfra.ru"
+    BASE_URL: "https://mealie.example.com"
   extraEnv: []
   envFrom: []
 

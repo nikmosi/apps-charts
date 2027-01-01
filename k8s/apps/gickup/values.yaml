@@ -8,7 +8,7 @@ config:
     gitea:
       - token_file: /etc/gickup/secrets/forgejo-token
         user: nikmosi
-        url: https://git.xinfra.ru
+        url: https://git.example.com
         ssh: true
         sshkey: /etc/gickup/secrets/ssh-key
   destination:
