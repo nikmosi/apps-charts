@@ -24,7 +24,7 @@ config:
 image:
   repository: buddyspencer/gickup
   pullPolicy: IfNotPresent
-  tag: "0.10.45"
+  tag: "0.10.48"
 
 imagePullSecrets: []
 nameOverride: ""
