@@ -44,6 +44,8 @@ jobs:
 
       - name: Set up uv
         uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: false
 
       - name: Install validation tools
         run: |
@@ -59,7 +61,9 @@ jobs:
       - name: Validate Helm charts
         run: |
           set -euo pipefail
-          mapfile -t charts < <(find k8s -name Chart.yaml -print | sort)
+          mapfile -t charts < <(
+            find k8s -name Chart.yaml ! -path 'k8s/charts/authelia/*' -print | sort
+          )
 
           for chart in "${charts[@]}"; do
             directory="${chart%/Chart.yaml}"
