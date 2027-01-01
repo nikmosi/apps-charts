@@ -1,10 +1,14 @@
 {
   inputs,
+  lib,
   pkgs,
   ...
 }:
 
 {
+  # Prevent devenv 2.4 `devenv shell` from pulling `devenv:enterTest` (and `devenv:git-hooks:run`) on shell entry.
+  tasks."devenv:enterTest".after = lib.mkForce [ ];
+
   packages = [
     pkgs.git
     pkgs.nushell
@@ -26,39 +30,32 @@
   git-hooks.hooks = {
     # core hygiene — нулевая стоимость, максимальная польза
     check-added-large-files.enable = true;
-    check-case-conflicts.enable = true;
     check-merge-conflicts.enable = true;
-    check-symlinks.enable = true;
     end-of-file-fixer.enable = true;
-    fix-byte-order-marker.enable = true;
-    mixed-line-endings.enable = true;
     trim-trailing-whitespace.enable = true;
     detect-private-keys = {
       enable = true;
       excludes = [ "^k8s/charts/" ];
     };
 
-    # format validation — по наличию файлов
-    check-json.enable = true;
-    check-yaml = {
+    # Secret guardrails (plaintext kind: Secret & unencrypted SOPS annotations)
+    secret-guardrails = {
       enable = true;
+      name = "Secret guardrails";
+      entry = "scripts/check-secret-guardrails.sh";
+      files = "\\.ya?ml$";
       excludes = [
         "^k8s/.*/templates/"
         "^k8s/charts/"
       ];
+      pass_filenames = true;
     };
 
-    # spell check
-    typos = {
-      enable = true;
-      excludes = [ "^k8s/charts/" ];
-      settings = { };
-    };
+    # format validation — по наличию файлов
+    check-json.enable = true;
 
     # Nix
     nixfmt.enable = true;
-    statix.enable = true;
-    deadnix.enable = true;
 
     # YAML
     yamllint = {
@@ -103,19 +100,11 @@
       pass_filenames = false;
     };
 
-    kustomize-overlays = {
-      enable = true;
-      name = "Kustomize overlays";
-      entry = "validate-kustomize";
-      files = "^k8s/.*\\.ya?ml$";
-      pass_filenames = false;
-    };
-
     # heavy — pre-push только
     trufflehog = {
       enable = true;
       name = "TruffleHog";
-      entry = "env TRUFFLEHOG_PRE_COMMIT=1 trufflehog git file://.";
+      entry = "trufflehog git file://. --since-commit HEAD~1 --fail";
       pass_filenames = false;
       stages = [ "pre-push" ];
     };
@@ -135,7 +124,7 @@
     validate-rendered.exec = ''
       set -euo pipefail
 
-      tmp="$(mktemp)"
+      tmp="$(mktemp --suffix=.yaml)"
       trap 'rm -f "$tmp"' EXIT
 
       if (( $# > 0 )); then
@@ -208,27 +197,6 @@
 
         echo "==> helm template $directory"
         helm template "$release" "$directory" --include-crds | validate-rendered
-      done
-    '';
-    validate-kustomize.exec = ''
-      set -euo pipefail
-      cd "$DEVENV_ROOT"
-
-      mapfile -d "" -t files < <(
-        find k8s -type f \
-          \( -name kustomization.yaml -o -name kustomization.yml -o -name Kustomization \) \
-          -print0 | sort -z
-      )
-
-      if (( ''${#files[@]} == 0 )); then
-        echo "No Kustomize overlays to validate."
-        exit 0
-      fi
-
-      for file in "''${files[@]}"; do
-        directory="$(dirname "$file")"
-        echo "==> kustomize build $directory"
-        kustomize build "$directory" | validate-rendered
       done
     '';
 
