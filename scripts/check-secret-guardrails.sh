@@ -41,24 +41,16 @@ for file in "${files[@]}"; do
     status=1
   fi
 
-  is_sops_filename=0
+  doc_filter='tag == "!!map" and has("sops")'
   if [[ "$file" == *.enc.yaml || "$file" == *.enc.yml ]]; then
-    is_sops_filename=1
+    doc_filter='tag == "!!map"'
   fi
 
-  if (( is_sops_filename == 1 )); then
-    sops_last_applied="$(
-      yq eval-all \
-        'select(tag == "!!map") | .metadata.annotations | select(tag == "!!map") | to_entries | .[] | select(.key | test("last-applied-configuration")) | select((.value | tostring) | test("^ENC\\[") | not)' \
-        "$file"
-    )"
-  else
-    sops_last_applied="$(
-      yq eval-all \
-        'select(tag == "!!map" and has("sops")) | .metadata.annotations | select(tag == "!!map") | to_entries | .[] | select(.key | test("last-applied-configuration")) | select((.value | tostring) | test("^ENC\\[") | not)' \
-        "$file"
-    )"
-  fi
+  sops_last_applied="$(
+    yq eval-all \
+      "select(${doc_filter}) | .metadata.annotations | select(tag == \"!!map\") | to_entries | .[] | select(.key | test(\"last-applied-configuration\")) | select((.value | tostring) | test(\"^ENC\\\\[\") | not)" \
+      "$file"
+  )"
   if [[ -n "$sops_last_applied" ]]; then
     echo "ERROR: $file contains an unencrypted last-applied-configuration annotation inside a SOPS file" >&2
     status=1
